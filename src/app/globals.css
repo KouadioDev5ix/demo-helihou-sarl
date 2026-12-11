@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-navy-50: #eef4fc;
+  --color-navy-100: #d6e4f7;
+  --color-navy-200: #a9c4ec;
+  --color-navy-400: #3f74c2;
+  --color-navy-500: #1a54a3;
+  --color-navy-600: #0c4080;
+  --color-navy-700: #0a336a;
+  --color-navy-800: #082853;
+  --color-navy-900: #061c3c;
+  --color-navy-950: #040f22;
+  --color-brand-orange: #f39a1e;
+  --color-brand-orange-dark: #d9800a;
+  --color-brand-yellow: #ffc61a;
+  --color-asphalt: #1b1f26;
+  --color-concrete: #f4f2ee;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+::selection {
+  background: var(--color-brand-orange);
+  color: #fff;
+}
+
+/* Marquage routier animé */
+.road-dashes {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-brand-yellow) 0 48px,
+    transparent 48px 88px
+  );
+  background-size: 88px 6px;
+  background-repeat: repeat-x;
+  animation: road-move 1.6s linear infinite;
+}
+
+@keyframes road-move {
+  from { background-position: 0 0; }
+  to { background-position: 88px 0; }
+}
+
+/* Bande de chantier */
+.hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand-yellow) 0 18px,
+    var(--color-asphalt) 18px 36px
+  );
+}
+
+/* Grain discret type béton */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .road-dashes, .animate-marquee { animation: none; }
 }
